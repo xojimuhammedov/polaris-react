@@ -5,7 +5,7 @@ import { Logo } from './Brand.jsx';
 
 export const NAV_LINKS = [
   { href: '/', label: 'Bosh sahifa' },
-  { href: '/#imkoniyatlar', label: 'Biz haqimizda' },
+  { href: '/biz-haqimizda', label: 'Biz haqimizda' },
   { href: '/#bepul-dars', label: 'Gidlik kursi' },
   { href: '/#ariza', label: 'Gidlar uchun' },
   { href: '/#bepul-dars', label: 'Bilimlar kutubxonasi' },
@@ -30,9 +30,9 @@ export default function SiteHeader() {
         <Logo />
 
         <ul className="nav__links">
-          {NAV_LINKS.map((l, i) => (
+          {NAV_LINKS.map((l) => (
             <li key={l.label}>
-              <Link to={l.href} className="nav__link" aria-current={i === 0 ? 'page' : undefined}>
+              <Link to={l.href} className="nav__link" aria-current={l.href === location.pathname ? 'page' : undefined}>
                 {l.label}
               </Link>
             </li>

@@ -10,11 +10,11 @@ export default function SiteFooter() {
         <div className="footer__cols">
           <div className="footer__brand">
             <Logo />
-            <p>Gidlikni o‘rganish va kasbiy rivojlanish maktabi.</p>
+            <p>Professional gidlarni tayyorlaydigan ta’lim maktabi. Bilimdan — professional faoliyatga.</p>
             <div className="socials">
               {/* Haqiqiy havolalarni qo‘ying */}
               <a href="#" aria-label="Telegram" rel="noopener"><Icon name="telegram" size={18} strokeWidth={1.6} /></a>
-              <a href="#" aria-label="Instagram" rel="noopener"><Icon name="instagram" size={18} strokeWidth={1.6} /></a>
+              <a href="https://www.instagram.com/polaris_guide_school/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={18} strokeWidth={1.6} /></a>
               <a href="#" aria-label="YouTube" rel="noopener"><Icon name="youtube" size={18} strokeWidth={1.6} /></a>
             </div>
           </div>
@@ -30,7 +30,7 @@ export default function SiteFooter() {
             <span className="kicker">O‘quvchilar</span>
             <Link to="/kirish">Shaxsiy kabinet</Link>
             <Link to="/kabinet/dars">AI yordamchi</Link>
-            <a href="#">Hamjamiyat «Aylana»</a>
+            <Link to="/biz-haqimizda#hamkorlar">Hamjamiyat «Ildiz»</Link>
             <a href="#">Ko‘p beriladigan savollar</a>
           </nav>
 
@@ -39,6 +39,7 @@ export default function SiteFooter() {
             <span>[Telefon raqam]</span>
             <span>[Email]</span>
             <span>[O‘quv markazi manzili]</span>
+            <a href="https://polaristravel.uz/" target="_blank" rel="noopener noreferrer">Polaris Magic Travel</a>
           </address>
         </div>
 

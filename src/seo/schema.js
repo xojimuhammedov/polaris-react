@@ -13,9 +13,21 @@ export const organizationSchema = () => ({
   image: absoluteUrl(SITE.ogImage),
   description: SITE.description,
   areaServed: { '@type': 'Country', name: 'O‘zbekiston' },
-  knowsLanguage: ['uz', 'en', 'it', 'fr']
-  // Ijtimoiy tarmoqlar tayyor bo‘lganda qo‘shing:
-  // sameAs: ['https://t.me/...', 'https://instagram.com/...', 'https://youtube.com/@...']
+  knowsLanguage: ['uz', 'en', 'it', 'fr'],
+  foundingDate: '2023',
+  founder: { '@type': 'Person', name: 'Jasurbek Jo‘rayevich', alternateName: 'Jasurbek Khudayberdiev' },
+  // Telegram va YouTube tayyor bo‘lganda qo‘shing
+  sameAs: ['https://www.instagram.com/polaris_guide_school/']
+});
+
+export const aboutPageSchema = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `Biz haqimizda — ${SITE.name}`,
+  url: absoluteUrl('/biz-haqimizda'),
+  inLanguage: SITE.lang,
+  about: { '@id': absoluteUrl('/#organization') },
+  isPartOf: { '@id': absoluteUrl('/#website') }
 });
 
 export const websiteSchema = () => ({

@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import ScrollManager from './components/ScrollManager.jsx';
 import Home from './pages/Home.jsx';
+import About from './pages/About.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Cabinet from './pages/Cabinet.jsx';
@@ -15,6 +16,7 @@ export default function App() {
       <ScrollManager />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/biz-haqimizda" element={<About />} />
         <Route path="/kirish" element={<Login />} />
         <Route path="/royxat" element={<Register />} />
         <Route path="/kabinet" element={<Cabinet />} />
