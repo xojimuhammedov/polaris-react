@@ -2,6 +2,8 @@ import { Routes, Route } from 'react-router-dom';
 import ScrollManager from './components/ScrollManager.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
+import GuideCourse from './pages/GuideCourse.jsx';
+import Guides from './pages/Guides.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Cabinet from './pages/Cabinet.jsx';
@@ -17,6 +19,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/biz-haqimizda" element={<About />} />
+        <Route path="/gidlik-kursi" element={<GuideCourse />} />
+        <Route path="/gidlar-uchun" element={<Guides />} />
         <Route path="/kirish" element={<Login />} />
         <Route path="/royxat" element={<Register />} />
         <Route path="/kabinet" element={<Cabinet />} />

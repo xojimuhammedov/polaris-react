@@ -30,7 +30,7 @@ export default function SiteFooter() {
             <span className="kicker">O‘quvchilar</span>
             <Link to="/kirish">Shaxsiy kabinet</Link>
             <Link to="/kabinet/dars">AI yordamchi</Link>
-            <Link to="/biz-haqimizda#hamkorlar">Hamjamiyat «Ildiz»</Link>
+            <Link to="/gidlar-uchun#ildiz">Hamjamiyat «Ildiz»</Link>
             <a href="#">Ko‘p beriladigan savollar</a>
           </nav>
 

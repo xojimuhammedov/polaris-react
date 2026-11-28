@@ -6,8 +6,8 @@ import { Logo } from './Brand.jsx';
 export const NAV_LINKS = [
   { href: '/', label: 'Bosh sahifa' },
   { href: '/biz-haqimizda', label: 'Biz haqimizda' },
-  { href: '/#bepul-dars', label: 'Gidlik kursi' },
-  { href: '/#ariza', label: 'Gidlar uchun' },
+  { href: '/gidlik-kursi', label: 'Gidlik kursi' },
+  { href: '/gidlar-uchun', label: 'Gidlar uchun' },
   { href: '/#bepul-dars', label: 'Bilimlar kutubxonasi' },
   { href: '/#natijalar', label: 'Bitiruvchilar' }
 ];

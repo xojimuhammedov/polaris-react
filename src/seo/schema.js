@@ -47,7 +47,7 @@ export const courseSchema = () => ({
   description:
     '8 modul va video darslardan iborat gidlik kursi: tarix va madaniyat, shaharlar va obidalar, hikoya qilish, guruh bilan ishlash va xorijiy tilda ekskursiya. Har moduldan keyin test va video vazifa, yakunda sertifikat.',
   inLanguage: SITE.lang,
-  url: absoluteUrl('/#imkoniyatlar'),
+  url: absoluteUrl('/gidlik-kursi'),
   provider: {
     '@type': 'EducationalOrganization',
     name: SITE.name,

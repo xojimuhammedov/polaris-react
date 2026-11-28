@@ -3,6 +3,8 @@
 export const ROUTES = [
   { path: '/', sitemap: true, priority: '1.0', changefreq: 'weekly' },
   { path: '/biz-haqimizda', sitemap: true, priority: '0.8', changefreq: 'monthly' },
+  { path: '/gidlik-kursi', sitemap: true, priority: '0.9', changefreq: 'monthly' },
+  { path: '/gidlar-uchun', sitemap: true, priority: '0.7', changefreq: 'monthly' },
   { path: '/kirish', sitemap: true, priority: '0.4', changefreq: 'yearly' },
   { path: '/royxat', sitemap: true, priority: '0.6', changefreq: 'yearly' },
   { path: '/kabinet', sitemap: false },
