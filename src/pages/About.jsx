@@ -2,7 +2,10 @@ import Seo from '../seo/Seo.jsx';
 import { organizationSchema, aboutPageSchema } from '../seo/schema.js';
 import Icon from '../components/Icon.jsx';
 import PageShell from '../components/PageShell.jsx';
+import Timeline from '../components/Timeline.jsx';
 import { ABOUT } from '../data/pages.js';
+
+const BASE = import.meta.env.BASE_URL;
 
 export default function About() {
   const { founder, timeline, appeal, links } = ABOUT;
@@ -15,13 +18,18 @@ export default function About() {
         jsonLd={[organizationSchema(), aboutPageSchema()]}
       />
       <PageShell eyebrow="Biz haqimizda" title="Ustoz va uning tajribasi" lead={ABOUT.intro}>
-        <section className="section" aria-labelledby="founder-title">
-          <div className="container stack" style={{ gap: 48 }}>
+        <section className="section section--tight" aria-labelledby="founder-title">
+          <div className="container">
             <article className="founder">
-              <div className="founder__photo ph-dark" role="img" aria-label="Asoschining portreti — fotosurat joyi">
-                <Icon name="camera" size={20} strokeWidth={1.5} />
-                <span>Portret</span>
-              </div>
+              <figure className="founder__photo">
+                <img
+                  src={`${BASE}${founder.photo}`}
+                  alt={`${founder.name} — Polaris Guides School asoschisi`}
+                  width="530"
+                  height="410"
+                  decoding="async"
+                />
+              </figure>
               <div className="founder__info">
                 <div className="stack" style={{ gap: 8 }}>
                   <span className="kicker">Asoschi</span>
@@ -30,11 +38,11 @@ export default function About() {
                   <p className="founder__tag">{founder.tagline}</p>
                 </div>
                 {founder.bio.map((p) => <p key={p.slice(0, 20)} className="founder__bio">{p}</p>)}
-                <dl className="stats">
+                <ul className="founder-stats">
                   {founder.stats.map((s) => (
-                    <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>
+                    <li key={s.label}><strong>{s.value}</strong><span>{s.label}</span></li>
                   ))}
-                </dl>
+                </ul>
                 <div className="founder__links">
                   {links.map((l) => (
                     <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="link-underline">
@@ -44,25 +52,33 @@ export default function About() {
                 </div>
               </div>
             </article>
+          </div>
+        </section>
 
-            <div className="split split--top">
-              <div className="stack" style={{ gap: 20 }}>
-                <span className="kicker">Tajriba</span>
-                <ol className="timeline">
-                  {timeline.map((t) => (
-                    <li key={t.year}>
-                      <span className="timeline__year">{t.year}</span>
-                      <span className="timeline__text">{t.text}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <figure className="appeal">
-                <Icon name="quote" size={30} className="appeal__mark" />
-                <blockquote>{appeal}</blockquote>
-                <figcaption>— {founder.name}</figcaption>
-              </figure>
+        <section className="section section--sand" aria-labelledby="tajriba-title">
+          <div className="container stack" style={{ gap: 48 }}>
+            <div className="tl-head">
+              <span className="kicker">Tajriba yo‘li</span>
+              <h2 id="tajriba-title" className="title t-32">2005-yildan bugungacha</h2>
+              <p className="lead" style={{ margin: 0 }}>Universitet auditoriyasidan xalqaro turizmgacha — har bir bosqich Polaris dasturlarining asosiga aylandi.</p>
             </div>
+            <Timeline items={timeline} />
+          </div>
+        </section>
+
+        <section className="section section--tight" aria-label="Asoschi murojaati">
+          <div className="container">
+            <figure className="appeal">
+              <Icon name="quote" size={36} className="appeal__mark" />
+              <blockquote>{appeal}</blockquote>
+              <figcaption>
+                <img src={`${BASE}${founder.photo}`} alt="" width="48" height="48" className="appeal__avatar" />
+                <span>
+                  <strong>{founder.name}</strong>
+                  <span>{founder.role}</span>
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </section>
       </PageShell>

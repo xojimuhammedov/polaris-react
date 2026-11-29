@@ -10,6 +10,11 @@ import Cabinet from './pages/Cabinet.jsx';
 import Course from './pages/Course.jsx';
 import Lesson from './pages/Lesson.jsx';
 import Profile from './pages/Profile.jsx';
+import Results from './pages/cabinet/Results.jsx';
+import Tasks from './pages/cabinet/Tasks.jsx';
+import Schedule from './pages/cabinet/Schedule.jsx';
+import Assistant from './pages/cabinet/Assistant.jsx';
+import Payments from './pages/cabinet/Payments.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
@@ -26,6 +31,11 @@ export default function App() {
         <Route path="/kabinet" element={<Cabinet />} />
         <Route path="/kabinet/kurs" element={<Course />} />
         <Route path="/kabinet/dars" element={<Lesson />} />
+        <Route path="/kabinet/natijalar" element={<Results />} />
+        <Route path="/kabinet/topshiriqlar" element={<Tasks />} />
+        <Route path="/kabinet/jadval" element={<Schedule />} />
+        <Route path="/kabinet/ai-yordamchi" element={<Assistant />} />
+        <Route path="/kabinet/tolovlar" element={<Payments />} />
         <Route path="/kabinet/profil" element={<Profile />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

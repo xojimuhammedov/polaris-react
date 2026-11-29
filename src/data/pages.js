@@ -6,6 +6,7 @@ export const ABOUT = {
   intro:
     'Polaris Guides School — professional gidlarni tayyorlaydigan ta’lim maktabi. Maktab ko‘p yillik pedagogik faoliyat va 15 yildan ortiq amaliy turizm tajribasi asosida 2023-yilda tashkil etilgan.',
   founder: {
+    photo: 'images/founder.jpg',
     name: 'Jasurbek Jo‘rayevich',
     role: 'Polaris Guides School va Polaris Magic Travel asoschisi',
     tagline: 'Pedagog · Professional gid-tarjimon · Turoperator',
@@ -16,7 +17,7 @@ export const ABOUT = {
     stats: [
       { value: '15 yil', label: 'turizm tajribasi' },
       { value: '1 000+', label: 'xorijiy sayyoh' },
-      { value: '100+', label: 'xorijiy guruh uchun tur' },
+      { value: '100+', label: 'xorijiy guruh' },
       { value: '~200', label: 'o‘quvchi' }
     ]
   },
@@ -27,7 +28,7 @@ export const ABOUT = {
     { year: '2015–2016', text: '«Toshkent» telekanali — film va seriallar tarjimoni' },
     { year: '2020–2025', text: 'O‘zDJTU — italyan tili o‘qituvchisi, Erasmus loyihalari' },
     { year: '2022', text: 'Università per Stranieri di Perugia magistraturasi' },
-    { year: '2023', text: 'Perudja universitetining hurmat medali. Polaris tashkil etildi' },
+    { year: '2023', text: 'Perudja universitetining hurmat medali. Polaris tashkil etildi', image: 'images/founder-award.jpg', imageAlt: 'Perudja chet elliklar universitetining hurmat medalini topshirish marosimi' },
     { year: '2026', text: '«Samarcanda e Uzbekistan. Cuore del mondo» kitobi — Antiga Edizioni, Italiya' }
   ],
   appeal:
@@ -42,6 +43,11 @@ export const ABOUT = {
 export const COURSE = {
   title: 'Professional gidlarni qayta tayyorlash',
   meta: ['576 akademik soat', '8 modul', '58 mavzu'],
+  facts: [
+    { value: 576, label: 'akademik soat' },
+    { value: 8, label: 'modul' },
+    { value: 58, label: 'mavzu' }
+  ],
   text: 'Dastur professional gidlik faoliyati uchun zarur nazariy bilimlar, ekskursiya o‘tkazish texnikasi va shaharlardagi amaliy mashg‘ulotlarni o‘z ichiga oladi.',
   cities: ['Toshkent', 'Samarqand', 'Buxoro', 'Xiva'],
   modules: [
@@ -49,10 +55,10 @@ export const COURSE = {
     { title: 'Davlat tuzilishi, huquqiy asoslar va turizm industriyasi', hours: 44 },
     { title: 'Amaliy o‘lkashunoslik: gid uchun fundamental bilimlar', hours: 78 },
     { title: 'Ekskursiyashunoslik mahorati va professional gidlik texnikasi', hours: 122 },
-    { title: 'Toshkent', hours: 110 },
-    { title: 'Samarqand', hours: 72 },
-    { title: 'Buxoro', hours: 74 },
-    { title: 'Xiva', hours: 70 }
+    { title: 'Toshkent', city: true, hours: 110 },
+    { title: 'Samarqand', city: true, hours: 72 },
+    { title: 'Buxoro', city: true, hours: 74 },
+    { title: 'Xiva', city: true, hours: 70 }
   ],
   method: [
     { icon: 'book', title: 'Bilim', text: 'Fundamental bilim va tanqidiy fikrlash' },

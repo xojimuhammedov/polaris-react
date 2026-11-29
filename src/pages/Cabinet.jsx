@@ -2,20 +2,7 @@ import { Link } from 'react-router-dom';
 import Seo from '../seo/Seo.jsx';
 import Icon from '../components/Icon.jsx';
 import CabinetLayout, { Bar } from '../components/CabinetLayout.jsx';
-import { COURSE, USER } from '../data/course.js';
-
-const STATS = [
-  { label: 'O‘zlashtirish', value: '29%', bar: 29, note: '10 / 34 dars' },
-  { label: 'Modullar', value: '2', of: '/ 8', note: 'tugallangan' },
-  { label: 'Test bali', value: '86', note: '2 ta modul testi o‘rtachasi' },
-  { label: 'Video vazifalar', value: '2', of: '/ 8', note: '1 tasi ustozda tekshirilmoqda' }
-];
-
-const DEADLINES = [
-  { d: '30', m: 'Okt', title: 'Jonli dars: savol-javob', sub: '19:00 · onlayn', dark: true },
-  { d: '3', m: 'Noy', title: 'Amaliyot: Registon', sub: '10:00 · Samarqand' },
-  { d: '5', m: 'Noy', title: 'Bo‘lib to‘lash: 3-oy', sub: '[summa] · Click yoki Payme', pay: true }
-];
+import { COURSE, USER, STATS, DEADLINES } from '../data/course.js';
 
 export default function Cabinet() {
   return (
@@ -67,7 +54,7 @@ export default function Cabinet() {
             <section aria-labelledby="nat-title" className="stack" style={{ gap: 16 }}>
               <div className="row-between">
                 <h2 id="nat-title" className="title t-26">Natijalarim</h2>
-                <a href="#" className="link fs-15">Batafsil</a>
+                <Link to="/kabinet/natijalar" className="link fs-15">Batafsil</Link>
               </div>
               <div className="stats">
                 {STATS.map((s) => (
@@ -121,7 +108,7 @@ export default function Cabinet() {
                       <span className="fs-14 fw-6">100%</span>
                     </div>
                     <span className="done-label"><Icon name="check" size={16} strokeWidth={2} />Tugallangan</span>
-                    <a href="#" className="btn btn--outline-ink">Qayta ko‘rish</a>
+                    <Link to="/kabinet/kurs" className="btn btn--outline-ink">Qayta ko‘rish</Link>
                   </div>
                 </article>
               </div>
@@ -132,7 +119,7 @@ export default function Cabinet() {
             <section aria-labelledby="muddat-title" className="panel" style={{ gap: 6 }}>
               <div className="row-between" style={{ marginBottom: 8 }}>
                 <h2 id="muddat-title" className="title t-22">Yaqin muddatlar</h2>
-                <a href="#" className="link fs-14">Jadval</a>
+                <Link to="/kabinet/jadval" className="link fs-14">Jadval</Link>
               </div>
               <ul className="deadlines">
                 {DEADLINES.map((d) => (
@@ -144,7 +131,7 @@ export default function Cabinet() {
                       <span className="deadlines__title">{d.title}</span>
                       <span className="fs-14 muted">{d.sub}</span>
                     </span>
-                    {d.pay && <a href="#" className="btn btn--sm btn--outline-ink">To‘lash</a>}
+                    {d.pay && <Link to="/kabinet/tolovlar" className="btn btn--sm btn--outline-ink">To‘lash</Link>}
                   </li>
                 ))}
               </ul>
@@ -157,14 +144,14 @@ export default function Cabinet() {
               </div>
               <span className="fs-14" style={{ color: 'var(--on-dark-2)' }}>1-modul · video vazifa</span>
               <blockquote className="quote">“Hikoya tuzilmasi yaxshi. Sanalarni sekinroq ayting va turist bilan ko‘z aloqasini ushlang.”</blockquote>
-              <a href="#" className="link-gold">Barcha izohlar <Icon name="arrowRight" size={15} strokeWidth={1.8} /></a>
+              <Link to="/kabinet/natijalar#izohlar" className="link-gold">Barcha izohlar <Icon name="arrowRight" size={15} strokeWidth={1.8} /></Link>
             </section>
 
             <section aria-labelledby="ai-title" className="panel panel--sand" style={{ gap: 12 }}>
               <span className="circle circle--ink" aria-hidden="true"><Icon name="sparkle" size={20} strokeWidth={1.6} /></span>
               <h2 id="ai-title" className="title t-22">AI yordamchi</h2>
               <p className="fs-15 muted" style={{ margin: 0, lineHeight: 1.6 }}>Dars bo‘yicha savol bering yoki turist rolida suhbatni mashq qiling.</p>
-              <Link to="/kabinet/dars" className="btn btn--ink" style={{ alignSelf: 'flex-start', height: 46, padding: '3px 20px 0' }}>Mashqni boshlash</Link>
+              <Link to="/kabinet/ai-yordamchi" className="btn btn--ink" style={{ alignSelf: 'flex-start', height: 46, padding: '3px 20px 0' }}>Mashqni boshlash</Link>
             </section>
           </div>
         </div>

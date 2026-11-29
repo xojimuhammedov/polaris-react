@@ -6,6 +6,7 @@ import Icon from '../components/Icon.jsx';
 import { StarTrails } from '../components/Brand.jsx';
 import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter from '../components/SiteFooter.jsx';
+import { COURSE as PROGRAM } from '../data/pages.js';
 
 const MARQUEE = ['Samarqand', 'Buxoro', 'Xiva', 'Toshkent', 'Tarix va madaniyat', 'Me’morchilik', 'English', 'Italiano', 'Français', 'Gidlik mahorati'];
 
@@ -40,7 +41,7 @@ export default function Home() {
 
           <h1 className="hero__title">
             <span>Gidlikni <em>o‘rganing.</em></span>
-            <span>Sun’iy intellekt bilan <em>tayyorlaning.</em></span>
+            <span>Ustoz bilan <em>tayyorlaning.</em></span>
             <span>Amaliyotda <em>tajriba</em> orttiring.</span>
           </h1>
 
@@ -50,10 +51,10 @@ export default function Home() {
           </p>
 
           <div className="hero__ctas">
-            <a href="#imkoniyatlar" className="btn btn--lg btn--accent btn-hero">
+            <Link to="/gidlik-kursi" className="btn btn--lg btn--accent btn-hero">
               <span className="btn-hero__label">Kurs bilan tanishish</span>
               <span className="btn-hero__icon" aria-hidden="true"><Icon name="arrowRight" size={18} strokeWidth={1.8} /></span>
-            </a>
+            </Link>
             <a href="#bepul-dars" className="btn btn--lg btn--outline">Bepul materiallarni ko‘rish</a>
           </div>
         </div>
@@ -89,59 +90,52 @@ function Features() {
         <div className="section-head">
           <div className="section-head__main">
             <span className="eyebrow"><Icon name="star" />Polaris kursi</span>
-            <h2 id="imk-title" className="display-2">Bir platformada — dars, mashq va ustoz fikri</h2>
+            <h2 id="imk-title" className="display-2">{PROGRAM.title}</h2>
           </div>
-          <p className="lead section-head__aside">
-            O‘quvchi ekskursiya matnini tayyorlaydi, AI bilan turist savollariga javob berishni mashq qiladi, so‘ng
-            ustozdan fikr oladi.
-          </p>
+          <p className="lead section-head__aside">{PROGRAM.text}</p>
         </div>
 
         <div className="features">
-          <article className="feat-ai card-hover">
-            <div className="feat-ai__copy">
-              <span className="circle circle--ring" style={{ width: 48, height: 48 }} aria-hidden="true">
-                <Icon name="video" size={22} strokeWidth={1.6} />
-              </span>
-              <span className="kicker kicker--gold">Amaliy vazifa · AI tahlil</span>
-              <h3 className="title feat-ai__title">Gid sifatida videoga oling — AI nutqingizni tahlil qiladi</h3>
-              <p className="feat-ai__text">
-                Masalan, Registonda turistlarga ingliz, italyan yoki fransuz tilida gapirasiz. AI xatolar ro‘yxati
-                bilan aniq fikr beradi, yakuniy bahoni ustoz qo‘yadi.
-              </p>
-              <ol className="flow" aria-label="Tahlil bosqichlari">
-                {['Nutq', 'Matn', 'Grammatika va speaking'].map((s) => (
-                  <li key={s} className="flow__item" style={{ display: 'contents' }}>
-                    <span className="flow__step">{s}</span>
-                    <span className="flow__arrow" aria-hidden="true">→</span>
-                  </li>
-                ))}
-                <li className="flow__step flow__step--final">Feedback</li>
-              </ol>
+          <article className="feat-course">
+            <div className="feat-course__head">
+              <span className="kicker kicker--gold">Asosiy dastur</span>
+              <ul className="feat-course__facts" aria-label="Dastur ko‘rsatkichlari">
+                {PROGRAM.meta.map((m) => {
+                  const [value, ...rest] = m.split(' ');
+                  return <li key={m}><strong>{value}</strong><span>{rest.join(' ')}</span></li>;
+                })}
+              </ul>
             </div>
 
-            <div className="feat-ai__demo">
-              <div className="demo-video ph-dark">
-                <span className="circle demo-video__play" aria-hidden="true">
-                  <Icon name="play" size={18} style={{ marginLeft: 2 }} />
-                </span>
-                <span className="demo-video__tag">Registon · English</span>
+            <div className="feat-course__body">
+              <div className="stack" style={{ gap: 12 }}>
+                <span className="demo-label" style={{ padding: 0 }}>Modullar</span>
+                <ol className="feat-course__modules">
+                  {PROGRAM.modules.slice(0, 4).map((m, i) => (
+                    <li key={m.title}><span className="feat-course__n">0{i + 1}</span>{m.title}</li>
+                  ))}
+                  <li className="feat-course__cities">
+                    <span className="feat-course__n">05–08</span>
+                    <span>Shahar amaliyoti: <strong>{PROGRAM.cities.join(' · ')}</strong></span>
+                  </li>
+                </ol>
               </div>
-              <div className="stack" style={{ gap: 8 }}>
-                <span className="demo-label">Transkript</span>
-                <p className="demo-transcript" lang="en">
-                  “The Registan <del>are</del> <ins>is</ins> the heart of old Samarkand. It was <del>build</del>{' '}
-                  <ins>built</ins> over three centuries…”
-                </p>
-              </div>
-              <div className="stack" style={{ gap: 8 }}>
-                <span className="demo-label">Xatolar ro‘yxati · 2</span>
-                <ul className="errors">
-                  <li><span className="errors__n">1</span><span><strong>are → is</strong> — ega va kesim moslashuvi</span></li>
-                  <li><span className="errors__n">2</span><span><strong>build → built</strong> — o‘tgan zamon shakli</span></li>
-                </ul>
+              <div className="stack" style={{ gap: 12 }}>
+                <span className="demo-label" style={{ padding: 0 }}>Ta’lim formulasi</span>
+                <ol className="flow" aria-label="Ta’lim formulasi bosqichlari">
+                  {PROGRAM.method.map((s, i) => (
+                    <li key={s.title} className="flow__item" style={{ display: 'contents' }}>
+                      <span className={`flow__step ${i === PROGRAM.method.length - 1 ? 'flow__step--final' : ''}`}>{s.title}</span>
+                      {i < PROGRAM.method.length - 1 && <span className="flow__arrow" aria-hidden="true">→</span>}
+                    </li>
+                  ))}
+                </ol>
               </div>
             </div>
+
+            <Link to="/gidlik-kursi" className="btn btn--accent feat-course__cta">
+              Batafsil <Icon name="arrowRight" size={16} strokeWidth={1.8} />
+            </Link>
           </article>
 
           <article className="feat-chat card-hover">

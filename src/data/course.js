@@ -69,3 +69,84 @@ export const MODULES = [
 }));
 
 export const USER = { name: 'Aziza Karimova', first: 'Aziza', initials: 'AK', role: 'Kurs o‘quvchisi' };
+
+/* ---------- Kabinet bo‘limlari uchun demo ma'lumotlar (keyinchalik API'dan keladi) ---------- */
+
+export const STATS = [
+  { label: 'O‘zlashtirish', value: '29%', bar: 29, note: '10 / 34 dars' },
+  { label: 'Modullar', value: '2', of: '/ 8', note: 'tugallangan' },
+  { label: 'Test bali', value: '86', note: '2 ta modul testi o‘rtachasi' },
+  { label: 'Video vazifalar', value: '2', of: '/ 8', note: '1 tasi ustozda tekshirilmoqda' }
+];
+
+export const DEADLINES = [
+  { d: '30', m: 'Okt', title: 'Jonli dars: savol-javob', sub: '19:00 · onlayn', dark: true },
+  { d: '3', m: 'Noy', title: 'Amaliyot: Registon', sub: '10:00 · Samarqand' },
+  { d: '5', m: 'Noy', title: 'Bo‘lib to‘lash: 3-oy', sub: '[summa] · Click yoki Payme', pay: true }
+];
+
+// Ustoz izohlari — Natijalarim va Topshiriqlar sahifalarida
+export const FEEDBACK = [
+  { module: '1-modul · video vazifa', date: '18 Okt', score: 90, text: 'Hikoya tuzilmasi yaxshi. Sanalarni sekinroq ayting va turist bilan ko‘z aloqasini ushlang.' },
+  { module: '1-modul · ekskursiya matni', date: '12 Okt', score: 88, text: 'Kirish qismi qiziqarli. Oxirida guruhga savol berib, xulosa qilishni unutmang.' }
+];
+
+// status: todo — bajarish kerak, review — ustozda, graded — baholangan, locked — hali ochilmagan
+export const TASKS = [
+  { id: 't1', kind: 'Matn', module: '3-modul · 3.2-dars', title: 'Registon ansambli: 5 daqiqalik ekskursiya matni', status: 'todo', due: '3 Noy', isNew: true },
+  { id: 't2', kind: 'Video', module: '2-modul', title: 'Temuriylar davri: gid sifatida 3 daqiqalik video', status: 'review', sent: '24 Okt' },
+  { id: 't3', kind: 'Test', module: '2-modul', title: '2-modul testi: Tarix va madaniyat', status: 'graded', score: '80 ball' },
+  { id: 't4', kind: 'Video', module: '1-modul', title: 'O‘zingizni gid sifatida tanishtiring', status: 'graded', score: 'Ustoz bahosi: 90', feedback: FEEDBACK[0].text },
+  { id: 't5', kind: 'Test', module: '1-modul', title: '1-modul testi: Gidlik kasbiga kirish', status: 'graded', score: '92 ball' },
+  { id: 't6', kind: 'Test', module: '3-modul', title: '3-modul testi: Shaharlar va obidalar', status: 'locked', note: 'Barcha darslar tugagach ochiladi' }
+];
+
+// type: live — jonli dars, practice — amaliyot, test — test/vazifa muddati, pay — to‘lov
+export const SCHEDULE = [
+  { day: '30 Okt', weekday: 'Payshanba', items: [
+    { time: '19:00', type: 'live', title: 'Jonli dars: savol-javob', place: 'Onlayn · Zoom havolasi darsdan 1 soat oldin' }
+  ] },
+  { day: '3 Noy', weekday: 'Dushanba', items: [
+    { time: '10:00', type: 'practice', title: 'Amaliyot: Registon ansambli', place: 'Samarqand · Registon maydoni' },
+    { time: '23:59', type: 'test', title: 'Topshiriq muddati: Registon ekskursiya matni', place: 'Kabinet orqali yuklash' }
+  ] },
+  { day: '5 Noy', weekday: 'Chorshanba', items: [
+    { time: '—', type: 'pay', title: 'Bo‘lib to‘lash: 3-oy', place: '[summa] · Click yoki Payme' }
+  ] },
+  { day: '6 Noy', weekday: 'Payshanba', items: [
+    { time: '19:00', type: 'live', title: 'Jonli dars: Shohi Zinda va Bibixonim', place: 'Onlayn' }
+  ] }
+];
+
+export const SCHEDULE_TYPES = {
+  live: { label: 'Jonli dars', icon: 'video' },
+  practice: { label: 'Amaliyot', icon: 'mapPin' },
+  test: { label: 'Muddat', icon: 'clipboard' },
+  pay: { label: 'To‘lov', icon: 'card' }
+};
+
+export const PAYMENTS = {
+  plan: 'Bo‘lib to‘lash · 4 oy',
+  total: '[summa]',
+  paidMonths: 2,
+  months: 4,
+  next: { date: '5 Noy', amount: '[summa]' },
+  history: [
+    { n: 1, date: '5 Sen', amount: '[summa]', method: 'Payme', status: 'paid' },
+    { n: 2, date: '5 Okt', amount: '[summa]', method: 'Click', status: 'paid' },
+    { n: 3, date: '5 Noy', amount: '[summa]', method: '—', status: 'due' },
+    { n: 4, date: '5 Dek', amount: '[summa]', method: '—', status: 'later' }
+  ]
+};
+
+export const AI_SUGGESTIONS = [
+  'Registon nima uchun uch madrasadan iborat?',
+  'Ulug‘bek madrasasini 1 daqiqada tushuntirib bering',
+  'Turist rolida menga savol bering',
+  'Shohi Zinda haqida qisqa konspekt'
+];
+
+export const AI_CHAT = [
+  { from: 'me', text: 'Sherdor madrasasi peshtoqidagi sher tasviri nimani anglatadi?' },
+  { from: 'ai', text: 'Peshtoqda kiyikni quvayotgan sher-yo‘lbars va quyosh tasvirlangan. Bu ramz hukmdor qudrati va Samarqandning mavqeini ifodalaydi deb talqin qilinadi.', source: '3.2-dars konspekti' }
+];

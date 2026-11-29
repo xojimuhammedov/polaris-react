@@ -10,6 +10,11 @@ export const ROUTES = [
   { path: '/kabinet', sitemap: false },
   { path: '/kabinet/kurs', sitemap: false },
   { path: '/kabinet/dars', sitemap: false },
+  { path: '/kabinet/natijalar', sitemap: false },
+  { path: '/kabinet/topshiriqlar', sitemap: false },
+  { path: '/kabinet/jadval', sitemap: false },
+  { path: '/kabinet/ai-yordamchi', sitemap: false },
+  { path: '/kabinet/tolovlar', sitemap: false },
   { path: '/kabinet/profil', sitemap: false },
   { path: '/404', sitemap: false }
 ];
