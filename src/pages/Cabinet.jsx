@@ -4,11 +4,17 @@ import Seo from '../seo/Seo.jsx';
 import Icon from '../components/Icon.jsx';
 import CabinetLayout, { Bar } from '../components/CabinetLayout.jsx';
 import { COURSE, STATS, DEADLINES } from '../data/course.js';
-import { useMe } from '../lib/auth.js';
+import { useMe, useMounted } from '../lib/auth.js';
+
+/** Kun vaqtiga qarab salomlashish kaliti (05–11 tong, 12–17 kun, qolgani kech) */
+const greetingKey = (h) => (h >= 5 && h < 12 ? 'greetingMorning' : h >= 12 && h < 18 ? 'greetingDay' : 'greetingEvening');
 
 export default function Cabinet() {
   const { t } = useTranslation();
   const { data: me } = useMe();
+  // Prerender (SSR) HTML'da umumiy salom, brauzerda esa mahalliy vaqt bo‘yicha — hydration buzilmasligi uchun
+  const mounted = useMounted();
+  const greeting = t(`cabinet.${mounted ? greetingKey(new Date().getHours()) : 'greeting'}`);
   const firstName = me?.full_name?.split(/\s+/)[0] || '';
   return (
     <>
@@ -16,7 +22,7 @@ export default function Cabinet() {
       <CabinetLayout>
         <div className="topbar">
           <div className="topbar__greet">
-            <h1>{t('cabinet.greeting')}{firstName && ', '}<em>{firstName}</em></h1>
+            <h1>{greeting}{firstName && ', '}<em>{firstName}</em></h1>
             <p>{t('cabinet.todayNote')}</p>
           </div>
           <div className="topbar__tools">

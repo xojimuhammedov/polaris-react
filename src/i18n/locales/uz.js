@@ -141,7 +141,10 @@ export default {
   },
 
   cabinet: {
-    greeting: 'Xayrli kech',
+    greeting: 'Assalomu alaykum',
+    greetingMorning: 'Xayrli tong',
+    greetingDay: 'Xayrli kun',
+    greetingEvening: 'Xayrli kech',
     todayNote: 'Bugun sizni 1 ta dars va jonli savol-javob kutmoqda.',
     searchLabel: 'Darslar va materiallardan qidirish',
     searchPlaceholder: 'Darslardan qidirish',

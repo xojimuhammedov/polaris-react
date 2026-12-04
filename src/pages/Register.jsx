@@ -44,6 +44,8 @@ export default function Register() {
   });
 
   const notBlank = (msg) => ({ validate: (s) => s.trim().length > 0 || msg });
+  // Server: full_name 2..100 belgi — ism va familiya birga, shuning uchun har biriga 49 tadan
+  const nameMax = { maxLength: { value: 49, message: 'errors.max_length?count=49' } };
 
   return (
     <>
@@ -71,7 +73,7 @@ export default function Register() {
               placeholder={t('auth.register.firstNamePlaceholder')}
               autoComplete="given-name"
               error={errors.firstName}
-              {...register('firstName', { required: 'validation.firstName', ...notBlank('validation.firstName') })}
+              {...register('firstName', { required: 'validation.firstName', ...notBlank('validation.firstName'), ...nameMax })}
             />
             <TextField
               id="familiya"
@@ -79,7 +81,7 @@ export default function Register() {
               placeholder={t('auth.register.lastNamePlaceholder')}
               autoComplete="family-name"
               error={errors.lastName}
-              {...register('lastName', { required: 'validation.lastName', ...notBlank('validation.lastName') })}
+              {...register('lastName', { required: 'validation.lastName', ...notBlank('validation.lastName'), ...nameMax })}
             />
           </div>
 

@@ -141,7 +141,10 @@ export default {
   },
 
   cabinet: {
-    greeting: 'Добрый вечер',
+    greeting: 'Здравствуйте',
+    greetingMorning: 'Доброе утро',
+    greetingDay: 'Добрый день',
+    greetingEvening: 'Добрый вечер',
     todayNote: 'Сегодня вас ждут 1 урок и живая сессия вопросов и ответов.',
     searchLabel: 'Поиск по урокам и материалам',
     searchPlaceholder: 'Поиск по урокам',

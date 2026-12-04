@@ -141,7 +141,10 @@ export default {
   },
 
   cabinet: {
-    greeting: 'Good evening',
+    greeting: 'Hello',
+    greetingMorning: 'Good morning',
+    greetingDay: 'Good afternoon',
+    greetingEvening: 'Good evening',
     todayNote: 'Today you have 1 lesson and a live Q&A waiting.',
     searchLabel: 'Search lessons and materials',
     searchPlaceholder: 'Search lessons',
