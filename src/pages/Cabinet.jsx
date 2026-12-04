@@ -1,26 +1,31 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Seo from '../seo/Seo.jsx';
 import Icon from '../components/Icon.jsx';
 import CabinetLayout, { Bar } from '../components/CabinetLayout.jsx';
-import { COURSE, USER, STATS, DEADLINES } from '../data/course.js';
+import { COURSE, STATS, DEADLINES } from '../data/course.js';
+import { useMe } from '../lib/auth.js';
 
 export default function Cabinet() {
+  const { t } = useTranslation();
+  const { data: me } = useMe();
+  const firstName = me?.full_name?.split(/\s+/)[0] || '';
   return (
     <>
-      <Seo title="Mening kurslarim" path="/kabinet" noindex />
+      <Seo title={t('cabinet.seoTitle')} path="/kabinet" noindex />
       <CabinetLayout>
         <div className="topbar">
           <div className="topbar__greet">
-            <h1>Xayrli kech, <em>{USER.first}</em></h1>
-            <p>Bugun sizni 1 ta dars va jonli savol-javob kutmoqda.</p>
+            <h1>{t('cabinet.greeting')}{firstName && ', '}<em>{firstName}</em></h1>
+            <p>{t('cabinet.todayNote')}</p>
           </div>
           <div className="topbar__tools">
             <form role="search" className="field field--pill topbar__search" onSubmit={(e) => e.preventDefault()}>
               <Icon name="search" size={18} style={{ color: 'var(--muted)', flexShrink: 0 }} />
-              <label htmlFor="qidiruv" className="sr-only">Darslar va materiallardan qidirish</label>
-              <input id="qidiruv" type="search" className="field__input" placeholder="Darslardan qidirish" />
+              <label htmlFor="qidiruv" className="sr-only">{t('cabinet.searchLabel')}</label>
+              <input id="qidiruv" type="search" className="field__input" placeholder={t('cabinet.searchPlaceholder')} />
             </form>
-            <button type="button" className="bell" aria-label="Bildirishnomalar, 2 ta yangi">
+            <button type="button" className="bell" aria-label={t('cabinet.bell', { count: 2 })}>
               <Icon name="bell" size={20} strokeWidth={1.6} />
               <span className="bell__dot" aria-hidden="true" />
             </button>

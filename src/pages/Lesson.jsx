@@ -4,7 +4,8 @@ import Seo from '../seo/Seo.jsx';
 import Icon from '../components/Icon.jsx';
 import { StarMark } from '../components/Brand.jsx';
 import { Bar } from '../components/CabinetLayout.jsx';
-import { COURSE, MODULES, USER } from '../data/course.js';
+import { COURSE, MODULES } from '../data/course.js';
+import { initialsOf, useMe } from '../lib/auth.js';
 
 const TABS = [
   { id: 'konspekt', label: 'Konspekt' },
@@ -27,6 +28,7 @@ const CURRENT = '3.2';
 
 export default function Lesson() {
   const [tab, setTab] = useState('konspekt');
+  const { data: me } = useMe();
 
   const onTabKey = (e) => {
     const i = TABS.findIndex((t) => t.id === tab);
@@ -53,7 +55,7 @@ export default function Lesson() {
           <div><span>{COURSE.title}</span><span>{COURSE.progress}% o‘zlashtirildi</span></div>
           <Bar value={COURSE.progress} accent className="bar--thin" label="Kurs o‘zlashtirilishi" />
         </div>
-        <Link to="/kabinet" className="avatar avatar--44" aria-label="Shaxsiy kabinet">{USER.initials}</Link>
+        <Link to="/kabinet" className="avatar avatar--44" aria-label="Shaxsiy kabinet">{initialsOf(me?.full_name) || <Icon name="user" size={18} />}</Link>
       </header>
 
       <div className="lesson-wrap">

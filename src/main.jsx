@@ -3,14 +3,17 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import App from './App.jsx';
+import AppProviders from './AppProviders.jsx';
 import './styles/global.css';
 
 const app = (
   <StrictMode>
     <HelmetProvider>
+      <AppProviders>
       <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <App />
       </BrowserRouter>
+      </AppProviders>
     </HelmetProvider>
   </StrictMode>
 );

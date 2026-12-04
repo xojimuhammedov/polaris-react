@@ -1,74 +1,136 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
+import { Trans, useTranslation } from 'react-i18next';
 import Seo from '../seo/Seo.jsx';
 import Icon from '../components/Icon.jsx';
-import AuthLayout, { PhoneField, PasswordField } from '../components/AuthLayout.jsx';
+import AuthLayout, { FieldError, FormAlert, PhoneField, PasswordField, TextField, rules } from '../components/AuthLayout.jsx';
+import { useRegister } from '../lib/auth.js';
+import { toE164 } from '../lib/api.js';
+import { applyApiError } from '../lib/apiError.js';
 
-const PERKS = [
-  { icon: 'play', title: 'Boshlang‘ich mini-kurs', desc: 'Gidlikka birinchi qadam' },
-  { icon: 'bookmark', title: 'Materiallarni saqlash', desc: 'Kerakli qo‘llanmalar bir joyda' },
-  { icon: 'checklist', title: 'Ayrim testlar', desc: 'Bilimingizni tekshirib ko‘ring' }
-];
+// Server maydonlari → forma maydonlari
+const FIELDS = { full_name: 'firstName', phone: 'phone', email: 'email', password: 'password' };
 
 export default function Register() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
-  const onSubmit = (e) => {
-    e.preventDefault();
-    // TODO: API orqali ro‘yxatdan o‘tkazish
-    navigate('/kabinet');
-  };
+  const signUp = useRegister();
+  const [formError, setFormError] = useState(null);
+
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors }
+  } = useForm({
+    mode: 'onTouched',
+    defaultValues: { firstName: '', lastName: '', phone: '', email: '', password: '', terms: false }
+  });
+
+  const onSubmit = handleSubmit((v) => {
+    setFormError(null);
+    const body = {
+      full_name: `${v.firstName.trim()} ${v.lastName.trim()}`.trim(),
+      phone: toE164(v.phone),
+      password: v.password
+    };
+    if (v.email.trim()) body.email = v.email.trim();
+
+    signUp.mutate(body, {
+      onSuccess: () => navigate('/kabinet', { replace: true }),
+      onError: (err) => setFormError(applyApiError(err, setError, { fields: FIELDS }))
+    });
+  });
+
+  const notBlank = (msg) => ({ validate: (s) => s.trim().length > 0 || msg });
 
   return (
     <>
-      <Seo
-        title="Ro‘yxatdan o‘tish"
-        path="/royxat"
-        description="Polaris Guides School’da bepul ro‘yxatdan o‘ting — boshlang‘ich gidlik mini-kursi, foydali materiallar va testlar darhol ochiladi."
-      />
+      <Seo title={t('auth.register.seoTitle')} path="/royxat" description={t('auth.register.seoDescription')} />
       <AuthLayout
-        eyebrow="Bepul ro‘yxatdan o‘tish"
-        title="Gidlik yo‘lingizni"
-        emphasis="boshlang"
-        text="Ro‘yxatdan o‘ting — boshlang‘ich mini-kurs va foydali materiallar darhol ochiladi."
-        perks={PERKS}
-        note="To‘liq kurs, topshiriqlar, ustoz fikri va AI mashqlari — kurs o‘quvchilari uchun."
+        eyebrow={t('auth.register.eyebrow')}
+        title={t('auth.register.title')}
+        emphasis={t('auth.register.emphasis')}
+        text={t('auth.register.text')}
+        perks={t('auth.register.perks', { returnObjects: true })}
+        note={t('auth.register.note')}
       >
-        <form className="auth-form" aria-labelledby="royxat-title" onSubmit={onSubmit} style={{ gap: 20 }}>
+        <form className="auth-form" aria-labelledby="royxat-title" onSubmit={onSubmit} noValidate style={{ gap: 20 }}>
           <div className="auth-form__head">
-            <h1 id="royxat-title" className="auth-form__title">Ro‘yxatdan o‘tish</h1>
-            <p className="auth-form__sub">Bir daqiqa vaqt oladi.</p>
+            <h1 id="royxat-title" className="auth-form__title">{t('auth.register.heading')}</h1>
+            <p className="auth-form__sub">{t('auth.register.sub')}</p>
           </div>
+
+          <FormAlert message={formError} />
 
           <div className="two-cols">
-            <div className="form-group">
-              <label htmlFor="ism" className="label">Ism</label>
-              <div className="field">
-                <input id="ism" name="firstName" className="field__input" type="text" autoComplete="given-name" placeholder="Ismingiz" required />
-              </div>
-            </div>
-            <div className="form-group">
-              <label htmlFor="familiya" className="label">Familiya</label>
-              <div className="field">
-                <input id="familiya" name="lastName" className="field__input" type="text" autoComplete="family-name" placeholder="Familiyangiz" required />
-              </div>
-            </div>
+            <TextField
+              id="ism"
+              label={t('auth.register.firstName')}
+              placeholder={t('auth.register.firstNamePlaceholder')}
+              autoComplete="given-name"
+              error={errors.firstName}
+              {...register('firstName', { required: 'validation.firstName', ...notBlank('validation.firstName') })}
+            />
+            <TextField
+              id="familiya"
+              label={t('auth.register.lastName')}
+              placeholder={t('auth.register.lastNamePlaceholder')}
+              autoComplete="family-name"
+              error={errors.lastName}
+              {...register('lastName', { required: 'validation.lastName', ...notBlank('validation.lastName') })}
+            />
           </div>
 
-          <PhoneField />
-          <PasswordField placeholder="Yangi parol" autoComplete="new-password" hint="Kamida 8 ta belgi: harf va raqam" />
+          <PhoneField error={errors.phone} {...register('phone', rules.phone)} />
 
-          <label className="check check--top">
-            <input type="checkbox" name="terms" required />
-            <span>
-              <a href="#" className="link">Foydalanish shartlari</a> va <a href="#" className="link">maxfiylik siyosati</a>ga roziman
-            </span>
-          </label>
+          <TextField
+            id="email"
+            label={t('common.email')}
+            optional
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder={t('auth.register.emailPlaceholder')}
+            error={errors.email}
+            {...register('email', rules.email)}
+          />
 
-          <button type="submit" className="btn btn--lg btn--accent btn--block">
-            Ro‘yxatdan o‘tish <Icon name="arrowRight" size={18} strokeWidth={1.8} />
+          <PasswordField
+            placeholder={t('auth.register.passwordPlaceholder')}
+            autoComplete="new-password"
+            hint={t('auth.register.passwordHint')}
+            error={errors.password}
+            {...register('password', rules.password)}
+          />
+
+          <div className="form-group" style={{ gap: 4 }}>
+            <label className={`check check--top ${errors.terms ? 'check--error' : ''}`}>
+              <input
+                type="checkbox"
+                aria-invalid={errors.terms ? 'true' : 'false'}
+                aria-describedby={errors.terms ? 'terms-error' : undefined}
+                {...register('terms', { required: 'validation.terms' })}
+              />
+              <span>
+                <Trans
+                  i18nKey="auth.register.terms"
+                  components={{ terms: <a href="#" className="link" />, privacy: <a href="#" className="link" /> }}
+                />
+              </span>
+            </label>
+            <FieldError id="terms-error" error={errors.terms} />
+          </div>
+
+          <button type="submit" className="btn btn--lg btn--accent btn--block" disabled={signUp.isPending} aria-busy={signUp.isPending}>
+            {signUp.isPending ? t('auth.register.submitting') : t('auth.register.submit')}
+            {!signUp.isPending && <Icon name="arrowRight" size={18} strokeWidth={1.8} />}
           </button>
 
           <p className="fs-15 muted" style={{ margin: 0, textAlign: 'center' }}>
-            Hisobingiz bormi? <Link to="/kirish" className="link" style={{ fontWeight: 700 }}>Kirish</Link>
+            {t('auth.register.haveAccount')}{' '}
+            <Link to="/kirish" className="link" style={{ fontWeight: 700 }}>{t('auth.register.toLogin')}</Link>
           </p>
         </form>
       </AuthLayout>

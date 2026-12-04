@@ -1,5 +1,7 @@
 import { Helmet } from 'react-helmet-async';
+import { useTranslation } from 'react-i18next';
 import { SITE, absoluteUrl } from './site.js';
+import { OG_LOCALES } from '../i18n/index.js';
 
 /**
  * Har bir sahifa uchun meta teglar: title, description, canonical,
@@ -14,14 +16,16 @@ export default function Seo({
   type = 'website',
   jsonLd = []
 }) {
-  const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — gidlik kursi va kasbiy rivojlanish`;
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language || SITE.lang;
+  const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${t('common.siteTagline')}`;
   const url = absoluteUrl(path);
   const img = image.startsWith('http') ? image : absoluteUrl(image);
   const schemas = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
 
   return (
     <Helmet prioritizeSeoTags>
-      <html lang={SITE.lang} />
+      <html lang={lang} />
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
@@ -32,7 +36,7 @@ export default function Seo({
 
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content={SITE.name} />
-      <meta property="og:locale" content={SITE.locale} />
+      <meta property="og:locale" content={OG_LOCALES[lang] || SITE.locale} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />

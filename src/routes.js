@@ -7,6 +7,7 @@ export const ROUTES = [
   { path: '/gidlar-uchun', sitemap: true, priority: '0.7', changefreq: 'monthly' },
   { path: '/kirish', sitemap: true, priority: '0.4', changefreq: 'yearly' },
   { path: '/royxat', sitemap: true, priority: '0.6', changefreq: 'yearly' },
+  { path: '/parolni-tiklash', sitemap: false },
   { path: '/kabinet', sitemap: false },
   { path: '/kabinet/kurs', sitemap: false },
   { path: '/kabinet/dars', sitemap: false },
