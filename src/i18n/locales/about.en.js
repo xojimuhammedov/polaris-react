@@ -2,16 +2,15 @@
 export default {
   seoTitle: 'About us',
   seoDescription:
-    'Polaris Guides School is a school dedicated to training professional tour guides and supporting their professional growth. Founder, mission, learning system, students and partners.',
+    'Polaris Guides School is a school dedicated to training professional tour guides and supporting their professional growth. Founder, mission and learning system.',
   eyebrow: 'About us',
   title: 'Who we are',
   intro:
     'Polaris Guides School is a school dedicated to training professional tour guides and supporting their professional growth.',
   navLabel: 'Page sections',
-  nav: ['Who we are', 'The founder', 'Mission and values', 'Learning system', 'Our students', 'Our partners'],
+  nav: ['Who we are', 'The founder', 'Mission and values', 'Learning system'],
   planned: 'Planned',
   motto: 'From knowledge to professional practice.',
-  photoPh: 'Placeholder for a real photo',
 
   who: {
     kicker: '01 · Who we are',
@@ -230,42 +229,5 @@ export default {
       { title: 'Khiva', pct: 0 }
     ],
     cabinetTabs: ['Video lessons', 'Library', 'Tests', 'Practical lessons', 'Portfolio', 'AI Mentor']
-  },
-
-  students: {
-    kicker: '05 · Our students',
-    title: 'Our students are our results',
-    lead: 'Meet our students: their work as guides, their first tours and their professional experience.',
-    count: 12,
-    video: 'Video {{n}}',
-    videoSoon: 'Video coming soon',
-    name: '[First and last name]',
-    meta: '[City] · [Guiding language]',
-    exp: '[Professional experience]',
-    note: 'Sample mock-up: real video covers and profile details will be added later.'
-  },
-
-  partners: {
-    kicker: '06 · Our partners',
-    title: 'Our partners and professional community',
-    lead:
-      'Polaris Guides School builds partnerships with educational institutions, tour companies and industry professionals. These partnerships support practical learning, shared experience and career guidance.',
-    areas: [
-      { icon: 'briefcase', title: 'Tour companies', text: 'Internships and guidance into professional work.' },
-      { icon: 'book', title: 'Educational institutions', text: 'Sharing academic and methodological experience.' },
-      { icon: 'users', title: 'Professional guides', text: 'Mentoring and master classes.' },
-      { icon: 'building', title: 'Tourism industry', text: 'Museums, hotels and transport companies.' }
-    ],
-    orgsTitle: 'Partner organisations',
-    orgLogo: 'Logo {{n}}',
-    orgName: '[Organisation name]',
-    orgsCount: 6,
-    galleryTitle: 'Professional cooperation',
-    gallery: ['Tourism fairs', 'Professional meetings', 'Master classes', 'Practical sessions'],
-    communityKicker: 'Professional community',
-    communityName: '«Ildiz»',
-    communityText: 'The professional community of Polaris graduates.',
-    communityItems: ['Professional connections', 'Shared experience', 'Continuous learning'],
-    communityMore: 'About the community'
   }
 };

@@ -1,18 +1,17 @@
-// «Biz haqimizda» sahifasi — o‘zbekcha. Manba: «Sayt uchun. Biz haqimizda. Qisqargan» (01–06) hujjatlari.
+// «Biz haqimizda» sahifasi — o‘zbekcha. Manba: «Sayt uchun. Biz haqimizda. Qisqargan» (01–04) hujjatlari.
 // ru/en fayllar xuddi shu tuzilmaga ega bo‘lishi shart (massivlar uzunligi va kalitlar bir xil).
 export default {
   seoTitle: 'Biz haqimizda',
   seoDescription:
-    'Polaris Guides School — professional gidlarni tayyorlash va ularning kasbiy rivojlanishiga ko‘maklashishga ixtisoslashgan ta’lim maktabi. Asoschi, missiya, ta’lim tizimi, o‘quvchilar va hamkorlar.',
+    'Polaris Guides School — professional gidlarni tayyorlash va ularning kasbiy rivojlanishiga ko‘maklashishga ixtisoslashgan ta’lim maktabi. Asoschi, missiya va ta’lim tizimi.',
   eyebrow: 'Biz haqimizda',
   title: 'Biz kimmiz?',
   intro:
     'Polaris Guides School — professional gidlarni tayyorlash va ularning kasbiy rivojlanishiga ko‘maklashishga ixtisoslashgan ta’lim maktabi.',
   navLabel: 'Sahifa bo‘limlari',
-  nav: ['Biz kimmiz', 'Asoschi haqida', 'Missiya va qadriyatlar', 'Ta’lim tizimi', 'O‘quvchilarimiz', 'Hamkorlarimiz'],
+  nav: ['Biz kimmiz', 'Asoschi haqida', 'Missiya va qadriyatlar', 'Ta’lim tizimi'],
   planned: 'Rejalashtirilgan',
   motto: 'Bilimdan — professional faoliyatga.',
-  photoPh: 'Haqiqiy foto uchun joy',
 
   // 01. Biz kimmiz?
   who: {
@@ -235,44 +234,5 @@ export default {
       { title: 'Xiva', pct: 0 }
     ],
     cabinetTabs: ['Videodarslar', 'Kutubxona', 'Testlar', 'Amaliy darslar', 'Portfolio', 'AI Mentor']
-  },
-
-  // 05. O‘quvchilarimiz
-  students: {
-    kicker: '05 · O‘quvchilarimiz',
-    title: 'O‘quvchilarimiz — bizning natijamiz',
-    lead: 'O‘quvchilarimizning gidlik faoliyati, ilk ekskursiyalari va kasbiy tajribalari bilan tanishing.',
-    count: 12,
-    video: 'Video {{n}}',
-    videoSoon: 'Video tez orada joylanadi',
-    name: '[Ism Familiya]',
-    meta: '[Shahar] · [Gidlik tili]',
-    exp: '[Kasbiy tajriba]',
-    note: 'Namunaviy maket: haqiqiy video muqovalari va profil ma’lumotlari keyin joylashtiriladi.'
-  },
-
-  // 06. Hamkorlarimiz
-  partners: {
-    kicker: '06 · Hamkorlarimiz',
-    title: 'Hamkorlarimiz va professional hamjamiyatimiz',
-    lead:
-      'Polaris Guides School ta’lim muassasalari, turistik kompaniyalar va soha mutaxassislari bilan hamkorlikni rivojlantiradi. Hamkorlik amaliy ta’lim, tajriba almashish va kasbiy faoliyatga yo‘naltirishga xizmat qiladi.',
-    areas: [
-      { icon: 'briefcase', title: 'Turistik kompaniyalar', text: 'Amaliyot va kasbiy faoliyatga yo‘naltirish.' },
-      { icon: 'book', title: 'Ta’lim muassasalari', text: 'Akademik va metodik tajriba almashish.' },
-      { icon: 'users', title: 'Professional gidlar', text: 'Mentorlik va master-klasslar.' },
-      { icon: 'building', title: 'Turizm industriyasi', text: 'Muzeylar, mehmonxonalar va transport kompaniyalari.' }
-    ],
-    orgsTitle: 'Hamkor tashkilotlar',
-    orgLogo: 'Logotip {{n}}',
-    orgName: '[Tashkilot nomi]',
-    orgsCount: 6,
-    galleryTitle: 'Professional hamkorlik',
-    gallery: ['Turizm yarmarkalari', 'Professional uchrashuvlar', 'Master-klasslar', 'Amaliy mashg‘ulotlar'],
-    communityKicker: 'Professional hamjamiyat',
-    communityName: '«Ildiz»',
-    communityText: 'Polaris bitiruvchilarining professional hamjamiyati.',
-    communityItems: ['Kasbiy aloqalar', 'Tajriba almashish', 'Uzluksiz ta’lim'],
-    communityMore: 'Hamjamiyat haqida'
   }
 };

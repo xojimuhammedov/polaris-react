@@ -9,7 +9,7 @@ import CountUp from '../components/CountUp.jsx';
 
 const BASE = import.meta.env.BASE_URL;
 const PHOTO = 'images/founder.jpg';
-const SECTION_IDS = ['biz-kimmiz', 'asoschi', 'missiya', 'talim-tizimi', 'oquvchilar', 'hamkorlar'];
+const SECTION_IDS = ['biz-kimmiz', 'asoschi', 'missiya', 'talim-tizimi'];
 const LINKS = [
   { label: 'Instagram', href: 'https://www.instagram.com/polaris_guide_school/' },
   { label: 'Polaris Magic Travel', href: 'https://polaristravel.uz/' }
@@ -41,8 +41,6 @@ export default function About() {
   const founding = o('about.founding');
   const m = o('about.mission');
   const sys = o('about.system');
-  const st = o('about.students');
-  const pt = o('about.partners');
   const planned = t('about.planned');
 
   return (
@@ -465,89 +463,6 @@ export default function About() {
                   {sys.cabinetTabs.map((tab) => <li key={tab}>{tab}</li>)}
                 </ul>
               </article>
-            </div>
-          </div>
-        </section>
-
-        {/* 05. O‘quvchilarimiz */}
-        <section id={SECTION_IDS[4]} className="section section--sand about-anchor" aria-labelledby="students-title">
-          <div className="container stack" style={{ gap: 32 }}>
-            <div className="section-head">
-              <SectionHead id="students-title" kicker={st.kicker} title={st.title} lead={st.lead} />
-            </div>
-            <ul className="alumni-grid">
-              {Array.from({ length: st.count }, (_, i) => (
-                <li key={i} className="alumni-card">
-                  <div className="alumni-card__cover ph-dark">
-                    <span className="alumni-card__label">{t('about.students.video', { n: pad(i + 1) })}</span>
-                    <button type="button" className="alumni-card__play" disabled aria-label={st.videoSoon} title={st.videoSoon}>
-                      <Icon name="play" size={18} />
-                    </button>
-                  </div>
-                  <div className="alumni-card__body">
-                    <strong>{st.name}</strong>
-                    <span>{st.meta}</span>
-                    <span className="alumni-card__exp">{st.exp}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <p className="form-note" style={{ textAlign: 'left' }}>{st.note}</p>
-          </div>
-        </section>
-
-        {/* 06. Hamkorlarimiz */}
-        <section id={SECTION_IDS[5]} className="section about-anchor" aria-labelledby="partners-title">
-          <div className="container stack" style={{ gap: 36 }}>
-            <div className="section-head">
-              <SectionHead id="partners-title" kicker={pt.kicker} title={pt.title} lead={pt.lead} />
-            </div>
-            <ul className="grid-4">
-              {pt.areas.map((a) => (
-                <li key={a.title} className="card card--compact">
-                  <span className="circle circle--sage" aria-hidden="true"><Icon name={a.icon} size={19} strokeWidth={1.6} /></span>
-                  <h3 className="title t-22 card__title">{a.title}</h3>
-                  <p>{a.text}</p>
-                </li>
-              ))}
-            </ul>
-
-            <div className="stack" style={{ gap: 16 }}>
-              <h3 className="title t-24">{pt.orgsTitle}</h3>
-              <ul className="logo-grid">
-                {Array.from({ length: pt.orgsCount }, (_, i) => (
-                  <li key={i} className="logo-tile">
-                    <span className="logo-tile__mark">{t('about.partners.orgLogo', { n: i + 1 })}</span>
-                    <span className="logo-tile__name">{pt.orgName}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="stack" style={{ gap: 16 }}>
-              <h3 className="title t-24">{pt.galleryTitle}</h3>
-              <ul className="photo-strip">
-                {pt.gallery.map((g) => (
-                  <li key={g} className="photo-strip__item ph-light">
-                    <Icon name="camera" size={20} strokeWidth={1.5} />
-                    <span><b>{g}</b> · {t('about.photoPh')}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="community">
-              <div className="stack" style={{ gap: 14 }}>
-                <span className="kicker kicker--gold">{pt.communityKicker}</span>
-                <h3 className="community__name">{pt.communityName}</h3>
-                <p className="lead lead--dark">{pt.communityText}</p>
-                <Link to="/gidlar-uchun#ildiz" className="link-underline" style={{ alignSelf: 'flex-start', color: 'var(--paper)' }}>
-                  {pt.communityMore} <Icon name="arrowRight" size={15} strokeWidth={1.8} />
-                </Link>
-              </div>
-              <ul className="community__list">
-                {pt.communityItems.map((i) => <li key={i}><Icon name="star" size={12} />{i}</li>)}
-              </ul>
             </div>
           </div>
         </section>
