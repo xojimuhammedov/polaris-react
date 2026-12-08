@@ -41,8 +41,8 @@ export default function Course() {
           <div className="course-hero__stats">
             <div className="ring">
               <svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label={`Kurs ${COURSE.progress} foiz o‘zlashtirildi`}>
-                <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(244,239,228,.12)" strokeWidth="10" />
-                <circle cx="70" cy="70" r="58" fill="none" stroke="var(--accent)" strokeWidth="10" strokeLinecap="round"
+                <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(240,244,239,.12)" strokeWidth="10" />
+                <circle cx="70" cy="70" r="58" fill="none" stroke="var(--gold)" strokeWidth="10" strokeLinecap="round"
                   strokeDasharray={`${(COURSE.progress / 100) * 364.4} 365`} />
               </svg>
               <div className="ring__label" aria-hidden="true">

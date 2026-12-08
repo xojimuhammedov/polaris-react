@@ -1,4 +1,6 @@
 // Public page copy (Home, About, Guide course, For guides) — English.
+import about from './about.en.js';
+
 export default {
   home: {
     seoDescription:
@@ -95,53 +97,7 @@ export default {
     }
   },
 
-  about: {
-    seoTitle: 'About us',
-    seoDescription:
-      'Polaris Guides School founder Jasurbek Jo‘rayevich — educator, professional guide-interpreter and tour operator. 15 years in tourism, 1,000+ foreign travellers, 100+ foreign groups.',
-    eyebrow: 'About us',
-    title: 'The mentor and his experience',
-    intro:
-      'Polaris Guides School is a school that trains professional tour guides. It was founded in 2023, built on many years of teaching and more than 15 years of hands-on experience in tourism.',
-    founderKicker: 'Founder',
-    photoAlt: '{{name}} — founder of Polaris Guides School',
-    founder: {
-      name: 'Jasurbek Jo‘rayevich',
-      role: 'Founder of Polaris Guides School and Polaris Magic Travel',
-      tagline: 'Educator · Professional guide-interpreter · Tour operator',
-      bio: [
-        'His work brings together higher education, international academic cooperation, interpreting and 15 years of experience in international tourism.',
-        'He has guided more than 1,000 foreign travellers and organised tours across Uzbekistan for over 100 foreign groups. This experience is the practical foundation of the Polaris programmes.'
-      ],
-      stats: [
-        { value: '15 years', label: 'in tourism' },
-        { value: '1,000+', label: 'foreign travellers' },
-        { value: '100+', label: 'foreign groups' },
-        { value: '~200', label: 'students' }
-      ]
-    },
-    timelineKicker: 'Path of experience',
-    timelineTitle: 'From 2005 to today',
-    timelineLead: 'From the university lecture hall to international tourism — every stage became part of the Polaris programmes.',
-    timeline: [
-      { year: '2005', text: 'Won a grant and studied in Italy at the age of 19' },
-      { year: '2008–2010', text: 'National University of Uzbekistan — French language teacher' },
-      { year: '2011–2017', text: 'UWED — head of the marketing department, Italian language teacher' },
-      { year: '2015–2016', text: '«Toshkent» TV channel — film and series translator' },
-      { year: '2020–2025', text: 'UzSWLU — Italian language teacher, Erasmus projects' },
-      { year: '2022', text: 'Master’s degree at Università per Stranieri di Perugia' },
-      {
-        year: '2023',
-        text: 'Medal of honour from the University of Perugia. Polaris founded',
-        image: 'images/founder-award.jpg',
-        imageAlt: 'Ceremony awarding the medal of honour of the University for Foreigners of Perugia'
-      },
-      { year: '2026', text: 'Book «Samarcanda e Uzbekistan. Cuore del mondo» — Antiga Edizioni, Italy' }
-    ],
-    appealLabel: 'A word from the founder',
-    appeal:
-      'For many years I taught at universities, studied abroad, worked with travellers and ran a tourism business. My goal in founding Polaris Guides School is to share this knowledge and experience with you. We give you knowledge, experience and guidance. Making the most of these opportunities is up to you.'
-  },
+  about,
 
   program: {
     seoTitle: 'Guide course',
@@ -174,10 +130,10 @@ export default {
     methodKicker: 'Learning formula',
     methodTitle: 'Four stages — one professional guide',
     method: [
-      { icon: 'book', title: 'Knowledge', text: 'Core knowledge and critical thinking' },
-      { icon: 'globe', title: 'Tourism context', text: 'Understanding why knowledge matters to travellers' },
-      { icon: 'mic', title: 'Guide’s speech', text: 'Turning knowledge into professional narration' },
-      { icon: 'mapPin', title: 'Practice', text: 'Applying it in real professional work' }
+      { icon: 'book', title: 'Knowledge', text: 'Gathering information from reliable sources' },
+      { icon: 'globe', title: 'Tourism context', text: 'Selecting information with the traveller in mind' },
+      { icon: 'mic', title: 'Guide’s speech', text: 'Turning the selected information into an engaging story' },
+      { icon: 'mapPin', title: 'Practice', text: 'Applying knowledge and narration in real professional work' }
     ]
   },
 
@@ -193,14 +149,14 @@ export default {
     regionalMeta: 'Each: 1 month · 90 academic hours · 5 modules',
     soon: 'Coming soon',
     regional: [
-      { title: 'Republic of Karakalpakstan', text: 'Ancient Khorezm, Nukus, the Savitsky Museum, Ellik-Kala, Moynaq, Ustyurt.' },
-      { title: 'Surkhandarya region and Termez', text: 'Bactria, the Kushan era, Buddhist heritage, Termez monuments, Boysun.' },
-      { title: 'Kashkadarya region and Shakhrisabz', text: 'Kesh, Nakhshab, the legacy of Amir Temur, Shakhrisabz, Karshi.' },
-      { title: 'Fergana Valley', text: 'The Kokand Khanate, Margilan silk, Rishtan ceramics, Andijan, Namangan.' }
+      { title: 'Republic of Karakalpakstan', text: 'Ancient Khorezm, Nukus, the Savitsky Museum, Ellik-Kala, Moynaq and Ustyurt.' },
+      { title: 'Surkhandarya and Termez', text: 'Bactria, the Kushan era, Buddhist heritage, Termez and Boysun.' },
+      { title: 'Kashkadarya and Shakhrisabz', text: 'Kesh, Nakhshab, the legacy of Amir Temur, Karshi and pilgrimage sites.' },
+      { title: 'Fergana Valley', text: 'The Kokand Khanate, Margilan silk, Rishtan ceramics, Andijan and Namangan.' }
     ],
     communityKicker: 'Professional community',
     communityText:
-      '«Ildiz» is the professional community of Polaris graduates: professional connections, shared experience and collaboration long after the course ends.',
-    communityItems: ['Job opportunities and bookings', 'Discussing professional questions', 'Master classes', 'New routes']
+      '«Ildiz» is the professional community of Polaris graduates: professional connections, shared experience and continuous learning.',
+    communityItems: ['News about job opportunities', 'Professional questions', 'Master classes', 'New routes', 'Teaching materials']
   }
 };

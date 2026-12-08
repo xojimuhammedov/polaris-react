@@ -1,5 +1,7 @@
 // Ochiq sahifalar matni (Bosh sahifa, Biz haqimizda, Gidlik kursi, Gidlar uchun) — o‘zbekcha.
 // Raqamlar, rasm yo‘llari va ikonalar ham shu yerda: har bir til fayli to‘liq va mustaqil.
+import about from './about.uz.js';
+
 export default {
   home: {
     seoDescription:
@@ -96,53 +98,7 @@ export default {
     }
   },
 
-  about: {
-    seoTitle: 'Biz haqimizda',
-    seoDescription:
-      'Polaris Guides School asoschisi Jasurbek Jo‘rayevich — pedagog, professional gid-tarjimon va turoperator. 15 yillik turizm tajribasi, 1 000+ xorijiy sayyoh, 100+ xorijiy guruh.',
-    eyebrow: 'Biz haqimizda',
-    title: 'Ustoz va uning tajribasi',
-    intro:
-      'Polaris Guides School — professional gidlarni tayyorlaydigan ta’lim maktabi. Maktab ko‘p yillik pedagogik faoliyat va 15 yildan ortiq amaliy turizm tajribasi asosida 2023-yilda tashkil etilgan.',
-    founderKicker: 'Asoschi',
-    photoAlt: '{{name}} — Polaris Guides School asoschisi',
-    founder: {
-      name: 'Jasurbek Jo‘rayevich',
-      role: 'Polaris Guides School va Polaris Magic Travel asoschisi',
-      tagline: 'Pedagog · Professional gid-tarjimon · Turoperator',
-      bio: [
-        'Faoliyati oliy ta’lim, xalqaro akademik hamkorlik, tarjimonlik va 15 yillik xalqaro turizm tajribasini birlashtiradi.',
-        '1 000 dan ziyod xorijiy sayyohga gidlik qilgan, 100 dan ortiq xorijiy guruh uchun O‘zbekiston bo‘ylab turlar tashkil etgan. Shu tajriba Polaris ta’lim dasturlarining amaliy asosidir.'
-      ],
-      stats: [
-        { value: '15 yil', label: 'turizm tajribasi' },
-        { value: '1 000+', label: 'xorijiy sayyoh' },
-        { value: '100+', label: 'xorijiy guruh' },
-        { value: '~200', label: 'o‘quvchi' }
-      ]
-    },
-    timelineKicker: 'Tajriba yo‘li',
-    timelineTitle: '2005-yildan bugungacha',
-    timelineLead: 'Universitet auditoriyasidan xalqaro turizmgacha — har bir bosqich Polaris dasturlarining asosiga aylandi.',
-    timeline: [
-      { year: '2005', text: 'Grant yutib, 19 yoshida Italiyada tahsil olgan' },
-      { year: '2008–2010', text: 'O‘zbekiston Milliy universiteti — fransuz tili o‘qituvchisi' },
-      { year: '2011–2017', text: 'JIDU — marketing bo‘limi boshlig‘i, italyan tili o‘qituvchisi' },
-      { year: '2015–2016', text: '«Toshkent» telekanali — film va seriallar tarjimoni' },
-      { year: '2020–2025', text: 'O‘zDJTU — italyan tili o‘qituvchisi, Erasmus loyihalari' },
-      { year: '2022', text: 'Università per Stranieri di Perugia magistraturasi' },
-      {
-        year: '2023',
-        text: 'Perudja universitetining hurmat medali. Polaris tashkil etildi',
-        image: 'images/founder-award.jpg',
-        imageAlt: 'Perudja chet elliklar universitetining hurmat medalini topshirish marosimi'
-      },
-      { year: '2026', text: '«Samarcanda e Uzbekistan. Cuore del mondo» kitobi — Antiga Edizioni, Italiya' }
-    ],
-    appealLabel: 'Asoschi murojaati',
-    appeal:
-      'Men ko‘p yillar universitetlarda dars berdim, xorijda tahsil oldim, sayyohlar bilan ishladim va turizm biznesi bilan shug‘ullandim. Polaris Guides School’ni tashkil etishdan maqsadim — shu bilim va tajribamni siz bilan bo‘lishish. Biz bilim, tajriba va yo‘l-yo‘riq beramiz. Imkoniyatlardan foydalanish o‘zingizga bog‘liq.'
-  },
+  about,
 
   program: {
     seoTitle: 'Gidlik kursi',
@@ -175,10 +131,10 @@ export default {
     methodKicker: 'Ta’lim formulasi',
     methodTitle: 'To‘rt bosqich — bitta professional gid',
     method: [
-      { icon: 'book', title: 'Bilim', text: 'Fundamental bilim va tanqidiy fikrlash' },
-      { icon: 'globe', title: 'Turizm konteksti', text: 'Bilimning turistik ahamiyatini anglash' },
-      { icon: 'mic', title: 'Gid nutqi', text: 'Bilimni professional nutqqa aylantirish' },
-      { icon: 'mapPin', title: 'Amaliyot', text: 'Real kasbiy faoliyatda qo‘llash' }
+      { icon: 'book', title: 'Bilim', text: 'Ishonchli manbalardan ma’lumot to‘plash' },
+      { icon: 'globe', title: 'Turizm konteksti', text: 'Ma’lumotni turistga moslab saralash' },
+      { icon: 'mic', title: 'Gid nutqi', text: 'Saralangan ma’lumotni qiziqarli hikoyaga aylantirish' },
+      { icon: 'mapPin', title: 'Amaliyot', text: 'Bilim va nutqni real kasbiy faoliyatda qo‘llash' }
     ]
   },
 
@@ -194,14 +150,14 @@ export default {
     regionalMeta: 'Har biri: 1 oy · 90 akademik soat · 5 modul',
     soon: 'Tez kunda',
     regional: [
-      { title: 'Qoraqalpog‘iston Respublikasi', text: 'Qadimgi Xorazm, Nukus, Savitskiy muzeyi, Ellikqal’a, Mo‘ynoq, Ustyurt.' },
-      { title: 'Surxondaryo viloyati va Termiz', text: 'Baqtriya, Kushon davri, buddaviylik merosi, Termiz yodgorliklari, Boysun.' },
-      { title: 'Qashqadaryo viloyati va Shahrisabz', text: 'Kesh, Naxshab, Amir Temur merosi, Shahrisabz, Qarshi.' },
-      { title: 'Farg‘ona vodiysi', text: 'Qo‘qon xonligi, Marg‘ilon ipakchiligi, Rishton kulolchiligi, Andijon, Namangan.' }
+      { title: 'Qoraqalpog‘iston Respublikasi', text: 'Qadimgi Xorazm, Nukus, Savitskiy muzeyi, Ellikqal’a, Mo‘ynoq va Ustyurt.' },
+      { title: 'Surxondaryo va Termiz', text: 'Baqtriya, Kushon davri, buddaviylik merosi, Termiz va Boysun.' },
+      { title: 'Qashqadaryo va Shahrisabz', text: 'Kesh, Naxshab, Amir Temur merosi, Qarshi va ziyoratgohlar.' },
+      { title: 'Farg‘ona vodiysi', text: 'Qo‘qon xonligi, Marg‘ilon ipakchiligi, Rishton kulolchiligi, Andijon va Namangan.' }
     ],
     communityKicker: 'Professional hamjamiyat',
     communityText:
-      '«Ildiz» — Polaris bitiruvchilarining professional hamjamiyati: kurs tugaganidan keyin ham kasbiy aloqalar, tajriba almashish va hamkorlik.',
-    communityItems: ['Ish imkoniyatlari va buyurtmalar', 'Kasbiy savollar muhokamasi', 'Master-klasslar', 'Yangi marshrutlar']
+      '«Ildiz» — Polaris bitiruvchilarining professional hamjamiyati: kasbiy aloqalar, tajriba almashish va uzluksiz ta’lim.',
+    communityItems: ['Ish imkoniyatlari haqida axborot', 'Kasbiy savollar', 'Master-klasslar', 'Yangi marshrutlar', 'Metodik materiallar']
   }
 };
