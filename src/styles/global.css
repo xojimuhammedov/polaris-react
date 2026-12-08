@@ -60,7 +60,7 @@ input, button, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 img, svg { display: block; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-input::placeholder { color: #6E7C77; }
+input::placeholder { color: var(--muted-2); }
 
 .serif { font-family: var(--font-serif); }
 .sc { font-family: var(--font-sc); }
@@ -114,8 +114,9 @@ input::placeholder { color: #6E7C77; }
 .btn--block { display: flex; width: 100%; }
 .btn--accent { background: var(--accent); color: var(--paper); font-weight: 700; }
 .btn--accent:hover { transform: translateY(-1px); background: var(--accent-hover); box-shadow: 0 14px 34px -14px rgba(33, 96, 91, .75); }
-.btn--ink { background: var(--ink); color: var(--paper); }
-.btn--ink:hover { background: var(--ink-2); }
+/* Palitra: tugmalar — Deep Teal */
+.btn--ink { background: var(--accent); color: var(--paper); }
+.btn--ink:hover { background: var(--accent-hover); }
 .btn--outline { border: 1px solid var(--line-3); color: var(--ink); }
 .btn--outline:hover { background: var(--sand-3); }
 .btn--outline-ink { border: 1px solid var(--ink); color: var(--ink); }
@@ -262,10 +263,10 @@ input::placeholder { color: #6E7C77; }
 .nav__actions { display: flex; align-items: center; gap: 8px; }
 .nav__cabinet {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 46px;
-  padding: 1px 20px 1px 16px; border-radius: 999px; background: var(--ink); color: var(--paper);
+  padding: 1px 20px 1px 16px; border-radius: 999px; background: var(--accent); color: var(--paper);
   font-size: 15px; font-weight: 600; transition: background-color .2s ease;
 }
-.nav__cabinet:hover { background: var(--ink-2); }
+.nav__cabinet:hover { background: var(--accent-hover); }
 .nav__cabinet svg { }
 .nav__menu-btn {
   display: none; align-items: center; justify-content: center; width: 46px; height: 46px;
@@ -383,7 +384,7 @@ input::placeholder { color: #6E7C77; }
   border-radius: 999px; background: #fff; border: 1px solid var(--line);
 }
 .chat-input input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 15px; outline: none; }
-.chat-input .icon-btn--ink { background: var(--ink); color: var(--paper); }
+.chat-input .icon-btn--ink { background: var(--accent); color: var(--paper); }
 .kicker-icon { display: inline-flex; align-items: center; gap: 8px; }
 .kicker-icon svg { }
 .feat-chat__title { font-size: clamp(24px, 2vw, 28px); }
@@ -855,7 +856,7 @@ a.lesson:hover { background: var(--row); }
 .chat-field { padding: 6px 6px 6px 18px; height: auto; border-radius: 999px; gap: 8px; margin-top: 6px; }
 .chat-field .field__input { padding: 1px 0 1px; font-size: 15px; height: 44px; }
 .chat-field .icon-btn { margin: 0; border-radius: 50%; }
-.chat-field .icon-btn--ink { background: var(--ink); color: var(--paper); }
+.chat-field .icon-btn--ink { background: var(--accent); color: var(--paper); }
 .lesson-pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line-2); }
 .pager-link { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 5px 22px 5px 16px; border-radius: 999px; border: 1px solid var(--line-3); transition: background-color .2s ease; }
 .pager-link:hover { background: var(--sand-3); }
