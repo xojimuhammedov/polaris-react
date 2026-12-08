@@ -980,7 +980,7 @@ a.mini-lesson:hover { background: var(--row); }
 .mod-progress__title { font-size: 15px; font-weight: 600; min-width: 0; }
 .is-locked .mod-progress__title { color: var(--muted-2); }
 .mod-progress__score { width: 44px; text-align: right; font-size: 20px; font-weight: 700; letter-spacing: -.02em; color: var(--rust); flex-shrink: 0; }
-.is-locked .mod-progress__score { color: var(--line-3); }
+.is-locked .mod-progress__score { color: var(--muted-2); }
 
 .score-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: end; height: 190px; }
 .score-bars__col { height: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
